@@ -1,5 +1,9 @@
 # Update log
 
+## iliketurtles v1.8
+- Added Colour Mix v1.0 to the games library.
+- Ocean Playground v1.2.1 is unchanged.
+
 ## iliketurtles v1.7
 - Updated Ocean Playground to v1.2.1.
 
@@ -96,3 +100,10 @@
 
 ### v0.1
 - First playable version with ships, tools and a basic physics sandbox.
+
+## Colour Mix
+
+### v1.0
+- Added ten virtual paints with subtractive pigment mixing, adjustable quantities and undo.
+- Added free mixing, 24 colour challenges with hints, and a locally saved colour collection.
+- No ads, accounts or purchases.
