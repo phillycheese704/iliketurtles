@@ -1,5 +1,8 @@
 # Update log
 
+## iliketurtles v1.4
+- Released Ocean Playground v1.0.
+
 ## iliketurtles v1.3
 - Updated Ocean Playground to v0.9.
 
@@ -17,6 +20,13 @@
 - Ocean Playground v0.8 is now available on its own game page.
 
 ## Ocean Playground
+
+### v1.0
+- Refreshed ocean lighting, sky, clouds, hull shading, tool illustrations and navigation icons.
+- Reduced rigid hull sections while retaining fine material cells; complete chisel cuts can create new fractures inside sections.
+- Chisel strokes follow drag movement without skipping material cells.
+- More forgiving water entry, stronger intact hulls, and improved damping and planing.
+- Verified the full fleet, tool activation, rescue recovery and aircraft controls in browser regression tests.
 
 ### v0.9
 - Finer material cells and more structural sections across all vessels.
