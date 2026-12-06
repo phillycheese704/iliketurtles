@@ -1,5 +1,11 @@
 # Update log
 
+## Site v1.10 — game bubbles and on-demand offline games
+- Replaced the homepage with compact game bubbles, actual cropped screenshots for Ocean Playground and Colour Mix, search and a downloaded-games filter.
+- The service worker now precaches only the homepage, favicon and thumbnails; games are saved when selected, with per-file loading progress and offline availability checks. Existing saved local games migrate to the new cache.
+- Added Project Sand from the GPL-3.0-or-later upstream, with source, licence, credits, native touch/mouse controls and touch-cancel handling. Its actual canvas preview is saved locally after playing.
+- Other shortlisted third-party builds are not published because redistribution rights and controls have not been verified. Multiplayer remains unchanged.
+
 ## Site v1.9 — offline support
 - Added a scoped service worker to cache the homepage, Ocean Playground single-player, Colour Mix and the favicon after the first successful online visit.
 - Online requests prefer fresh content and fall back to saved copies when disconnected. Old cache versions are cleaned on activation.

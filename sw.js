@@ -1,53 +1,10 @@
-/* iliketurtles offline shell. Only same-site, explicitly listed public files. */
 'use strict';
-const PREFIX='iliketurtles-offline-';
-const CACHE=PREFIX+'1.9';
-const SCOPE=self.registration.scope;
-const FILES=['index.html','ocean-playground.html','colour-mix.html','favicon.svg'];
-const ASSETS=FILES.map(name=>new URL(name,SCOPE).href);
-const HOME=ASSETS[0];
-const KNOWN=new Set(ASSETS);
-self.addEventListener('install',event=>{
- event.waitUntil((async()=>{
-  const cache=await caches.open(CACHE);
-  // An incomplete installation must not replace the previous working cache.
-  await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));
-  await self.skipWaiting();
- })());
-});
-self.addEventListener('activate',event=>{
- event.waitUntil((async()=>{
-  const names=await caches.keys();
-  await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
-  await self.clients.claim();
- })());
-});
-function keyFor(request){
- const url=new URL(request.url);
- if(url.origin!==new URL(SCOPE).origin||!url.pathname.startsWith(new URL(SCOPE).pathname))return null;
- url.search='';url.hash='';
- const key=url.href===SCOPE?HOME:url.href;
- return KNOWN.has(key)?key:null;
-}
-async function load(request,key){
- const cache=await caches.open(CACHE);
- try{
-  const response=await fetch(request);
-  if(response.ok&&!response.redirected){
-   try{await cache.put(key,response.clone());}catch(err){/* A full quota must not break online play. */}
-  }
-  if(response.ok||response.status<500)return response;
-  const saved=await cache.match(key);
-  return saved||response;
- }catch(err){
-  const saved=await cache.match(key);
-  if(saved)return saved;
-  return new Response('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font:16px system-ui;background:#142c24;color:white;padding:24px"><h1>You are offline</h1><p>Connect once to save this game for offline play.</p><a style="color:#b8df9f" href="'+SCOPE+'">Back to iliketurtles</a></body>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
- }
-}
-self.addEventListener('fetch',event=>{
- if(event.request.method!=='GET')return;
- const key=keyFor(event.request);
- if(!key)return; // Render, GitHub links and arbitrary requests are never cached.
- event.respondWith(load(event.request,key));
-});
+const ROOT=self.registration.scope,SHELL='iliketurtles-shell-1.10',GAME='iliketurtles-games-1',HOME=new URL('index.html',ROOT).href;
+const shell=new Set(['index.html','favicon.svg','thumbs/ocean.jpg','thumbs/colour.jpg'].map(p=>new URL(p,ROOT).href));
+const games=new Set(["ocean-playground.html","colour-mix.html","games/project-sand/index.html","games/project-sand/styles.css","games/project-sand/scripts/third_party/matter.min.js","games/project-sand/scripts/util.js","games/project-sand/scripts/canvasConfig.js","games/project-sand/scripts/cursor.js","games/project-sand/scripts/particles.js","games/project-sand/scripts/elements.js","games/project-sand/scripts/spigots.js","games/project-sand/scripts/menu.js","games/project-sand/scripts/softBody.js","games/project-sand/scripts/zombies.js","games/project-sand/scripts/game.js"].map(p=>new URL(p,ROOT).href));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(SHELL);await c.addAll([...shell].map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const dst=await caches.open(GAME);for(const n of await caches.keys()){if(n.startsWith('iliketurtles-offline-')){const old=await caches.open(n);for(const k of games){const v=await old.match(k);if(v&&!await dst.match(k))await dst.put(k,v)}await caches.delete(n)}else if(n.startsWith('iliketurtles-shell-')&&n!==SHELL)await caches.delete(n)}await self.clients.claim()})()));
+function fallback(){return new Response('Offline: open the homepage and download this game while connected.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}
+async function shellLoad(r,k){const c=await caches.open(SHELL);try{const v=await fetch(r);if(v.ok&&!v.redirected){try{await c.put(k,v.clone())}catch(e){}return v}return await c.match(k)||v}catch(e){return await c.match(k)||fallback()}}
+async function gameLoad(r,k){const c=await caches.open(GAME);const old=await c.match(k);if(old)return old;try{const v=await fetch(r);if(v.ok&&!v.redirected){try{await c.put(k,v.clone())}catch(e){}}return v}catch(e){return fallback()}}
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let u=new URL(e.request.url);u.search='';u.hash='';let k=u.href===ROOT?HOME:u.href;if(shell.has(k))e.respondWith(shellLoad(e.request,k));else if(games.has(k))e.respondWith(gameLoad(e.request,k))});
