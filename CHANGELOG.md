@@ -1,5 +1,9 @@
 # Update log
 
+## iliketurtles v1.2
+- Removed Physics Swordfight from the site.
+- Refocused the games library on Ocean Playground. Its v0.8 build is unchanged.
+
 ## iliketurtles v1.1
 - Added Physics Swordfight v0.1, an experimental browser adaptation with touchscreen controls.
 - Added its game card and search entry to the homepage.
