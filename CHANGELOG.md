@@ -1,5 +1,13 @@
 # Update log
 
+## Site v1.11 — five new games
+- Added 2048 (MIT, Gabriele Cirulli) and a separately saved extended-goal adaptation targeting 2^53, using the original swipe and keyboard controls.
+- Added ClearField (MIT, Keresztes Zsolt and contributors), a mobile-first Minesweeper implementation with mouse, touch, keyboard and flag controls.
+- Added the standalone Chromium T-Rex runner (BSD), with local sprites and audio, and improved the touch start prompt.
+- Added Block Drop, based on the MIT-licensed tetrisjs implementation by Valentyn Kolesnikov, with native mobile controls and English default.
+- Included licence notices and genuine upstream screenshots/icons. Each game downloads on demand; shared 2048 files are reused. Existing downloaded games remain in cache.
+- OpenTTD and We Become What We Behold require further asset/build verification. Multiplayer unchanged.
+
 ## Site v1.10 — game bubbles and on-demand offline games
 - Replaced the homepage with compact game bubbles, actual cropped screenshots for Ocean Playground and Colour Mix, search and a downloaded-games filter.
 - The service worker now precaches only the homepage, favicon and thumbnails; games are saved when selected, with per-file loading progress and offline availability checks. Existing saved local games migrate to the new cache.
