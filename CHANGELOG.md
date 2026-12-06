@@ -1,5 +1,10 @@
 # Update log
 
+## Site v1.9 — offline support
+- Added a scoped service worker to cache the homepage, Ocean Playground single-player, Colour Mix and the favicon after the first successful online visit.
+- Online requests prefer fresh content and fall back to saved copies when disconnected. Old cache versions are cleaned on activation.
+- Multiplayer and external links still require internet. Browser storage may be cleared or evicted.
+
 ## Ocean Playground — full-engine multiplayer beta 2
 - Replaced the simplified online compartment simulation with isolated copies of the original v1.2.1 physics engine, run on the host at a target of 64 Hz.
 - Render relays guest inputs and compressed hull topology/material-mask updates; clients interpolate connected-fragment poses and render the original ship textures and tool interface.

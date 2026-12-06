@@ -31,4 +31,17 @@ let stirring=false,prevAngle=0;function angle(e){let r=cv.getBoundingClientRect(
 $('undo').onclick=()=>{if(!history.length)return;a=history.pop();persist();render();message('Undone')};$('reset').onclick=()=>edit(empty());$('random').onclick=()=>{let n=empty(),i=Math.floor(Math.random()*8),j=(i+1+Math.floor(Math.random()*7))%8;n[i]=1+Math.floor(Math.random()*4);n[j]=1+Math.floor(Math.random()*4);edit(n)};$('free').onclick=()=>{mode='free';persist();render();message('')};$('match').onclick=()=>{mode='match';persist();render();message('')};$('hint').onclick=()=>{hint=!hint;render()};function advance(){idx=(idx+1)%challenges.length;hint=false;edit(empty());persist();render();message('')}$('next').onclick=()=>{if(!$('next').disabled)advance()};$('skip').onclick=advance;
 $('save').onclick=()=>{let rgb=mix(a);if(!rgb)return;if(saved.some(v=>toHex(mix(v))===toHex(rgb))){message('This colour is already in your collection');return}if(saved.length>=300){message('Collection is full (300 colours). Remove one first.');return}saved.push(a.slice());persist();renderSaved();message('Colour saved!')};$('clearSaved').onclick=()=>{if(!saved.length||!confirm('Clear your saved colours?'))return;saved=[];persist();renderSaved();message('Collection cleared')};$('copy').onclick=async()=>{let rgb=mix(a);if(!rgb)return;let value=toHex(rgb);try{await navigator.clipboard.writeText(value);message('Copied '+value)}catch(e){let input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}input.remove();message(ok?'Copied '+value:'HEX: '+value)}};
 restore();render();if(!storeOK)message('Browser storage unavailable');window.addEventListener('resize',draw);if(window.ResizeObserver)new ResizeObserver(draw).observe($('well'));
-</script></body></html>
+</script><script>
+(function(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+ var status=document.getElementById('offline-status');
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(){
+  return navigator.serviceWorker.ready;
+ }).then(function(){
+  if(status)status.textContent='Offline games ready';
+ }).catch(function(){
+  if(status)status.textContent='Offline setup unavailable — try again online';
+ });
+})();
+</script>
+</body></html>

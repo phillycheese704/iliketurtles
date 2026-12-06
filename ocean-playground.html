@@ -364,4 +364,17 @@ function scrapeStep12(dt){if(currentDef.air)return;for(let b of icebergs11){if(!
 const env12=environment11;environment11=function(dt){env12(dt);scrapeStep12(dt)};
 
 makeShip(1);selectTool('Destroy');requestAnimationFrame(loop);window.__oceanTest={applyWorld11,spawnIce11,spawnScrape12,get icebergs(){return icebergs11},get worldName(){return world11},get worlds(){return WORLDS11},iceNormal11,get parts(){return parts},get joints(){return joints},get objects(){return objects},get catalog(){return CATALOG},get tools(){return TOOL_IDS},makeShip,act,selectTool,step,world,screen,hit,repairMaterial,get def(){return currentDef},get t(){return t},get tool(){return tool},get particles(){return particles},get ripples(){return ripples},surface,splash,launchAircraft,get flight(){return flight},get events(){return events},get terrain(){return terrain},floor,boom,igniteArea,coolArea,thermalStep,sculptTerrain, setNotch, get rescueUnits(){return rescueUnits},deployRescue,get fireballs(){return fireballs},get zoom(){return zoom},get camera(){return {cx,cy}},get throttle(){return throttle},setBallast(v){ballast=v},groups7,get people(){return people},get water8(){return water8},contact8,topSpeed,spawnHuman8,monsterStep8};
-</script></body></html>
+</script><script>
+(function(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+ var status=document.getElementById('offline-status');
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(){
+  return navigator.serviceWorker.ready;
+ }).then(function(){
+  if(status)status.textContent='Offline games ready';
+ }).catch(function(){
+  if(status)status.textContent='Offline setup unavailable — try again online';
+ });
+})();
+</script>
+</body></html>
