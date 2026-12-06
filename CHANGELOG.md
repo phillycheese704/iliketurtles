@@ -1,5 +1,8 @@
 # Update log
 
+## iliketurtles v1.5
+- Added a cheese-turtle favicon and updated Ocean Playground to v1.1.
+
 ## iliketurtles v1.4
 - Released Ocean Playground v1.0.
 
@@ -20,6 +23,13 @@
 - Ocean Playground v0.8 is now available on its own game page.
 
 ## Ocean Playground
+
+### v1.1
+- Added solid, fixed icebergs with submerged geometry and momentum-based hull collision damage.
+- Manual icebergs spawn clear of the hull, ahead in the direction of travel.
+- Antarctica has natural icebergs, snow, slower propulsion and cold-water drag.
+- All seven worlds have distinct environmental profiles; added currents, swells, shallow-water drag and sandbanks.
+- Added world descriptions and a current-world indicator.
 
 ### v1.0
 - Refreshed ocean lighting, sky, clouds, hull shading, tool illustrations and navigation icons.
