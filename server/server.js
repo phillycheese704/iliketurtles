@@ -4,11 +4,13 @@ const {WebSocketServer}=require('ws');
 const createLobbyService=require('./lobbies');
 const service=createLobbyService({randomInt:n=>crypto.randomInt(n),randomId:()=>crypto.randomUUID()});
 const diagnostic=fs.readFileSync(path.join(__dirname,'test.html'));
+const game=fs.readFileSync(path.join(__dirname,'multiplayer.html'));
+const tick=setInterval(()=>service.tick(),50);tick.unref();
 const server=http.createServer((req,res)=>{
  const route=(req.url||'').split('?')[0];
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method==='GET'&&route==='/health'){res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({status:'ok',protocol:1}));}
- if(req.method==='GET'&&(route==='/'||route==='/test')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' wss: ws:; frame-ancestors 'none'"});return res.end(diagnostic);}
+ if(req.method==='GET'&&(route==='/'||route==='/test')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' wss: ws:; frame-ancestors 'none'"});return res.end(route==='/test'?diagnostic:game);}
  res.writeHead(404);res.end('Not found');
 });
 const wss=new WebSocketServer({noServer:true,maxPayload:65536,perMessageDeflate:false});
