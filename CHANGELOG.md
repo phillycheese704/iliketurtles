@@ -1,5 +1,8 @@
 # Update log
 
+## iliketurtles v1.3
+- Updated Ocean Playground to v0.9.
+
 ## iliketurtles v1.2
 - Removed Physics Swordfight from the site.
 - Refocused the games library on Ocean Playground. Its v0.8 build is unchanged.
@@ -14,6 +17,14 @@
 - Ocean Playground v0.8 is now available on its own game page.
 
 ## Ocean Playground
+
+### v0.9
+- Finer material cells and more structural sections across all vessels.
+- Single-cell chisel tool.
+- Eleven-position throttle with forward, stop and reverse; aircraft use reverse positions as air brakes.
+- Improved pressure-driven flooding, water-entry damage, wake coupling and depth-sensitive waves.
+- Helicopter and submarine collisions with solid material, terrain and other rescue vehicles.
+- Preserved Captain Squeak's high-speed behaviour.
 
 ### v0.8
 - Added the recovery submarine tool and improved crew AI.
