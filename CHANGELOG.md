@@ -1,5 +1,11 @@
 # Update log
 
+## Ocean Playground — full-engine multiplayer beta 2
+- Replaced the simplified online compartment simulation with isolated copies of the original v1.2.1 physics engine, run on the host at a target of 64 Hz.
+- Render relays guest inputs and compressed hull topology/material-mask updates; clients interpolate connected-fragment poses and render the original ship textures and tool interface.
+- Restored selectable aircraft and crew tools, recovery tug attachment and tension, shared solid ice, a large navigation map and approximate cross-vessel collisions.
+- Simulated-browser tests verified four vessel instances, chisel fractures, guest material reconstruction, aircraft spawning, hook attachment and lobby message routing. Live Render/iPad performance and destruction latency remain unverified. Cross-vessel effects and the world remain partially isolated; keep the host visible. Single-player and Colour Mix are unchanged.
+
 ## Ocean Playground — multiplayer beta
 - Added Multiplayer to the normal game's Settings, opening the Render lobby in the same tab.
 - Online beta: four-player private rooms, 50 km ocean, 33 selectable vessels, server-controlled movement, compartment damage and flooding, iceberg and ship collisions, recovery tug towing and lobby permissions.
