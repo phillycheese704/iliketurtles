@@ -1,5 +1,10 @@
 # Update log
 
+## Ocean Playground — multiplayer beta
+- Added Multiplayer to the normal game's Settings, opening the Render lobby in the same tab.
+- Online beta: four-player private rooms, 50 km ocean, 33 selectable vessels, server-controlled movement, compartment damage and flooding, iceberg and ship collisions, recovery tug towing and lobby permissions.
+- The existing single-player physics and tools remain unchanged. Online physics is a separate lighter model; full tool parity, aircraft, crew AI and multi-vessel single-player are not part of this beta.
+
 ## iliketurtles v1.8
 - Added Colour Mix v1.0 to the games library.
 - Ocean Playground v1.2.1 is unchanged.
