@@ -1,5 +1,10 @@
 # Update log
 
+## iliketurtles v1.1
+- Added Physics Swordfight v0.1, an experimental browser adaptation with touchscreen controls.
+- Added its game card and search entry to the homepage.
+- Ocean Playground is unchanged.
+
 ## iliketurtles v1.0
 - Added the games homepage with a dark green colour scheme and game search.
 - Ocean Playground v0.8 is now available on its own game page.
