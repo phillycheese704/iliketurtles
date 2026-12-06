@@ -1,5 +1,8 @@
 # Update log
 
+## iliketurtles v1.7
+- Updated Ocean Playground to v1.2.1.
+
 ## iliketurtles v1.6
 - Updated Ocean Playground to v1.2.
 
@@ -26,6 +29,11 @@
 - Ocean Playground v0.8 is now available on its own game page.
 
 ## Ocean Playground
+
+### v1.2.1
+- Increased submerged bow breach size according to impact speed and vessel size.
+- Improved iceberg collisions at lower Antarctic travel speeds.
+- Tested Titanic head-on and glancing collisions, reverse travel and calm-water control.
 
 ### v1.2
 - Solid iceberg impacts can open submerged hull breaches.
