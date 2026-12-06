@@ -1,5 +1,8 @@
 # Update log
 
+## iliketurtles v1.6
+- Updated Ocean Playground to v1.2.
+
 ## iliketurtles v1.5
 - Added a cheese-turtle favicon and updated Ocean Playground to v1.1.
 
@@ -23,6 +26,12 @@
 - Ocean Playground v0.8 is now available on its own game page.
 
 ## Ocean Playground
+
+### v1.2
+- Solid iceberg impacts can open submerged hull breaches.
+- Added Iceberg scrape, a projected side collision that opens progressive breaches as the ship passes.
+- Damage depends on approach speed and surviving material; flooding and structural failure use existing physics.
+- Tested full-speed Titanic sinking, reverse scrape, low-speed approach and undamaged control.
 
 ### v1.1
 - Added solid, fixed icebergs with submerged geometry and momentum-based hull collision damage.
